@@ -5,3 +5,5 @@ Dhanesh Tasks:
 
 
 Alvee Tasks: 
+* Whats Kubernetes
+* Why choose Docker over Kubernetes 
