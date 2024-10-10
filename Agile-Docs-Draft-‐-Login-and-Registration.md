@@ -6,7 +6,7 @@ This initiative aims to implement a user account system that allows users to reg
 1. The system supports registration, verification, login, and logout.
 2. Each user action (e.g., clicking “Register”) produces a predictable response, such as redirecting or displaying feedback.
 3. Successful registration and login provide access to account features, while failed actions display relevant error messages.
-4. All forms validate inputs on both client and server sides for security and consistency.
+4. All forms validate inputs, including email format, password complexity, and username uniqueness, on both client and server sides for security and consistency.
 
 ---
 
@@ -15,10 +15,10 @@ This initiative aims to implement a user account system that allows users to reg
 This epic covers the process for new users to create an account by submitting personal information and completing email verification. 
 
 **Acceptance Criteria:**
-1. Registration form captures essential details (email, username, password) with validation for format and strength.
+1. Registration form captures essential details (email, username, password) with validation for email format, password strength (minimum 8 characters, including uppercase, lowercase, number, and special character), and username uniqueness.
 2. A confirmation email with a verification link is sent upon submission.
 3. Account creation is only finalized when users click the verification link.
-4. Errors in submission (e.g., invalid email) show clear error messages.
+4. Errors in submission (e.g., invalid email format, weak password) show clear error messages.
 
 #### **User Story 1.1**: **User Opens Registration Page**
 *As a user, I want to open the registration page to start creating my account.*
@@ -31,7 +31,7 @@ This epic covers the process for new users to create an account by submitting pe
 *As a user, I want to submit my registration form to create an account.*
 
 - **Acceptance Criteria**:
-  - Clicking “Submit” triggers client-side and server-side validation for each field.
+  - Clicking “Submit” triggers client-side and server-side validation for each field; invalid entries prevent submission with error messages.
   - Successful submission displays a confirmation message and sends a verification email.
   - If validation fails, specific error messages display under each relevant field.
 
@@ -74,7 +74,7 @@ This epic includes the steps for users to securely log in, recover forgotten pas
 
 - **Acceptance Criteria**:
   - Clicking “Forgot Password?” loads a form for entering a registered email.
-  - Submitting the form triggers an email with a reset link.
+  - Submitting the form triggers an email with a reset link and must be used within a certain timeframe.
   - Reset link redirects to a form where users enter a new password with the same validation as initial registration.
 
 #### **User Story 2.4**: **User Logs Out**
